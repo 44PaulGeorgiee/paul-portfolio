@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { PaperPlaneTilt, CheckCircle, WarningCircle, EnvelopeSimple, ArrowUpRight, CaretDown, CalendarBlank } from '@/components/slab'
 import { FAQS } from '@/data/faqs'
 import { profile } from '@/data/profile'
@@ -33,8 +33,13 @@ export default function ContactGrid() {
   // One question open at a time so the plate never grows past the form.
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
+  // The disabled button only takes effect after a render; this blocks a second
+  // submit that lands before it.
+  const inFlight = useRef(false)
+
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (inFlight.current) return
     const form = e.currentTarget
     const lead = readLead(new FormData(form))
     if (!lead) {
@@ -42,6 +47,7 @@ export default function ContactGrid() {
       setShake((n) => n + 1)
       return
     }
+    inFlight.current = true
     setStatus({ kind: 'sending' })
     try {
       const [result] = await Promise.all([submitLead(lead), wait(FLIGHT_MS)])
@@ -51,6 +57,8 @@ export default function ContactGrid() {
       const note = err instanceof SubmitError ? err.message : 'That did not go through. Email me directly instead.'
       setStatus({ kind: 'error', note })
       setShake((n) => n + 1)
+    } finally {
+      inFlight.current = false
     }
   }
 

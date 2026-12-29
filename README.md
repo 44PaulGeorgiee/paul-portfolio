@@ -49,7 +49,9 @@ Routes are declared in `src/main.tsx`: Home (`/`), Projects, Services, Showcase,
 
 Styles are plain CSS. `src/styles/tokens.css` holds shared palette, type and layout tokens. Styles are imported in a deliberate order in `src/main.tsx`; later sheets override earlier ones, so preserve that order when changing the cascade. Desktop shell scrolling and Lenis/GSAP behavior are managed by `src/hooks/useLenis.ts`; phone layouts use native scrolling.
 
-The browser posts contact submissions to `/api/contact`. The serverless handler validates the request and forwards it to `MAKE_WEBHOOK_URL`; the webhook URL must only be configured as a server-side environment variable. No contact submissions are stored by this frontend.
+`vercel.json` serves `index.html` for every extensionless path outside `/api/`, so client-side routes survive a refresh or a shared link.
+
+The browser posts contact submissions to `/api/contact`. Each one carries a `submissionId` that stays the same when the visitor retries the same message, so the Make scenario can use it to discard duplicates. The serverless handler validates the request and forwards it to `MAKE_WEBHOOK_URL`; the webhook URL must only be configured as a server-side environment variable. No contact submissions are stored by this frontend.
 
 ## Make it yours
 
@@ -70,7 +72,7 @@ Update the content in the owning data file or route component. Most content chan
 | FAQs | `src/data/faqs.ts` |
 | Vlog titles, descriptions and YouTube video IDs | `src/data/vlogs.ts` |
 | Website/funnel preview definitions | `src/data/funnels.ts` |
-| Profile photo | `public/avatar.svg`; if you change its URL, update both `avatarSrc`/`portraitSrc` in `src/data/profile.ts` and the desktop preload in `index.html` |
+| Profile photo | `public/avatar.webp` (rendered at 2x from the traced source `public/avatar.svg`); if you change its URL, update both `avatarSrc`/`portraitSrc` in `src/data/profile.ts` and the desktop preload in `index.html` |
 | Tool/brand icons | `public/icons/`; components must reference the chosen asset URL |
 | SEO title, description, share metadata, theme-color and favicon link | `index.html`; favicon file is `public/favicon.svg` |
 | Colors, typography and shared layout tokens | `src/styles/tokens.css` |
