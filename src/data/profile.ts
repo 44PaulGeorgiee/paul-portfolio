@@ -58,7 +58,7 @@ export const profile: Profile = {
   firstName: 'Paul',
   handle: '',
   role: 'Healthcare Operations and AI Automation Specialist',
-  avatarSrc: '/avatar.svg',
+  avatarSrc: '/avatar.webp',
   verifiedLabel: '',
   email: '44rosellosa2003@gmail.com',
   location: 'Philippines',
@@ -78,7 +78,7 @@ export const profile: Profile = {
   },
   hero: {
     body: 'AI Automation Specialist & Workflow Engineer with a BPO Quality Assurance background. I audit broken intake pipelines, normalize messy webhook payloads, and build resilient Make.com and Gemini AI systems that maximize your existing stack—without automating unnecessary bloat.',
-    portraitSrc: '/avatar.svg',
+    portraitSrc: '/avatar.webp',
     portraitAlt: 'Paul John Rosellosa',
   },
   socials: [

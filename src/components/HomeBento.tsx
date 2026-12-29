@@ -32,7 +32,8 @@ const OFFERS = [
 ] as const
 
 // Three photos of you, fanned. Small copies are fine - the fan shows them under 100px.
-const PHOTOS = [profile.avatarSrc, '/avatar.svg?2', '/avatar.svg?3']
+// One URL, so the browser downloads and decodes it once; swap in your own files here.
+const PHOTOS = [profile.avatarSrc, profile.avatarSrc, profile.avatarSrc]
 
 /** The AI systems as a flat list: every leaf of the Projects tree, in order. */
 const leaves = (n: StackNode): StackNode[] =>
@@ -92,7 +93,7 @@ export default function HomeBento() {
         <CardHead Icon={User} title="About" desc="Healthcare operations experience, applied to practical workflow improvement." />
         <div className="bento__media bento__fan" aria-hidden="true">
           {PHOTOS.map((src, i) => (
-            <span key={src} className="bento__photo" style={{ ['--i' as string]: i }}>
+            <span key={i} className="bento__photo" style={{ ['--i' as string]: i }}>
               <img src={src} alt="" loading="lazy" decoding="async" />
             </span>
           ))}

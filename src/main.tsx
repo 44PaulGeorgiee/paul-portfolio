@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import App from './App'
 import Home from '@/components/Home'
 import NotFound from '@/components/NotFound'
+import ErrorBoundary from '@/components/ErrorBoundary'
+import LoadError from '@/components/LoadError'
 import { restorePerfTier } from '@/lib/perf'
 import { restorePrefs } from '@/lib/a11y'
 
@@ -57,25 +59,27 @@ if (!container) throw new Error('Root element #root not found')
 
 createRoot(container).render(
   <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        {/* The shell owns the rail, the shader and the intro; each child
-            renders into its one scrolling panel. */}
-        <Route element={<App />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<ProjectsView />} />
-          <Route path="/services" element={<ServicesView />} />
-          <Route path="/showcase" element={<ShowcaseView />} />
-          <Route path="/about" element={<AboutGrid />} />
-          <Route path="/vlogs" element={<Vlogs />} />
-          <Route path="/contact" element={<ContactGrid />} />
-        </Route>
-        {/* Standalone pages: their own layout, no rail, document scroll. */}
-        <Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
-        <Route path="/terms" element={<Suspense fallback={null}><ToS /></Suspense>} />
-        <Route path="/thank-you" element={<Suspense fallback={null}><ThankYou /></Suspense>} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </BrowserRouter>
+    <ErrorBoundary fallback={<LoadError />}>
+      <BrowserRouter>
+        <Routes>
+          {/* The shell owns the rail, the shader and the intro; each child
+              renders into its one scrolling panel. */}
+          <Route element={<App />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<ProjectsView />} />
+            <Route path="/services" element={<ServicesView />} />
+            <Route path="/showcase" element={<ShowcaseView />} />
+            <Route path="/about" element={<AboutGrid />} />
+            <Route path="/vlogs" element={<Vlogs />} />
+            <Route path="/contact" element={<ContactGrid />} />
+          </Route>
+          {/* Standalone pages: their own layout, no rail, document scroll. */}
+          <Route path="/privacy" element={<Suspense fallback={null}><Privacy /></Suspense>} />
+          <Route path="/terms" element={<Suspense fallback={null}><ToS /></Suspense>} />
+          <Route path="/thank-you" element={<Suspense fallback={null}><ThankYou /></Suspense>} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </ErrorBoundary>
   </StrictMode>,
 )

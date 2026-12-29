@@ -595,3 +595,12 @@
   .bento__kicker { font-size: 10.5px; }
   .bento__build-desc { font-size: 12px; }
 }
+
+/* The barrel chunk failed: say so on its own plate, over the dialog backdrop. */
+.ppanel__failed {
+  margin: auto;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--navy);
+}

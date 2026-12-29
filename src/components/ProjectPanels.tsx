@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Ticket, Robot, FlowArrow, type Icon } from '@/components/slab'
 import { lazy, Suspense } from 'react'
+import ErrorBoundary from './ErrorBoundary'
 import WorkflowSamples from './WorkflowSamples'
 import AIStackGrid from './AIStackGrid'
 import { AppsSection } from './Projects'
@@ -50,9 +51,11 @@ export function BarrelPanel() {
   const { openFull, modal } = useFunnelModal()
   return (
     <div className="ppanel ppanel--barrel">
-      <Suspense fallback={<div className="funnels__barrel-skeleton" aria-hidden="true" />}>
-        <FunnelBarrel funnels={websiteFunnel} onOpen={openFull} />
-      </Suspense>
+      <ErrorBoundary fallback={<p className="ppanel__failed" role="alert">The gallery didn't load. Reload the page to try again.</p>}>
+        <Suspense fallback={<div className="funnels__barrel-skeleton" aria-hidden="true" />}>
+          <FunnelBarrel funnels={websiteFunnel} onOpen={openFull} />
+        </Suspense>
+      </ErrorBoundary>
       {modal}
     </div>
   )
